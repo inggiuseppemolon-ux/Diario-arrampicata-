@@ -1,0 +1,43 @@
+DIARIO DI ARRAMPICATA - app per iPhone
+======================================
+
+Contenuto della cartella
+  index.html, sw.js, manifest.webmanifest e le icone (.png): sono i file dell'app.
+  Vanno messi online tutti insieme, nella stessa cartella.
+
+1) METTERLA ONLINE (una volta sola, da computer)
+
+  Opzione A - Netlify Drop (la più veloce, senza installare nulla)
+    1. Vai su app.netlify.com/drop e crea un account gratuito.
+    2. Trascina la cartella "diario-arrampicata" (decompressa) nella pagina.
+    3. Netlify ti dà un indirizzo del tipo https://nome-casuale.netlify.app
+
+  Opzione B - GitHub Pages
+    1. Crea un repository pubblico su github.com e carica tutti i file.
+    2. In Settings > Pages scegli il ramo "main" e la cartella "/ (root)".
+    3. L'indirizzo sarà https://tuonome.github.io/nome-repository/
+
+  Il codice dell'app sarà pubblico, i tuoi dati no: restano solo sul tuo iPhone.
+
+2) INSTALLARLA SULL'IPHONE
+    1. Apri l'indirizzo con Safari (deve essere Safari).
+    2. Tocca il pulsante Condividi (il quadrato con la freccia).
+    3. Scegli "Aggiungi alla schermata Home" e conferma.
+    4. Da ora la apri dall'icona "Arrampicata", a schermo intero, anche senza rete.
+    La prima apertura deve avvenire con la connessione attiva.
+
+3) PORTARE I DATI DALLA PAGINA DI CLAUDE
+    1. Nella pagina su claude.ai, in fondo, tocca "Copia di sicurezza" e salva il file .json.
+    2. Nell'app sull'iPhone, in fondo alla Panoramica, tocca "Importa copia" e scegli il file.
+    Le voci, le note fisse e le foto vengono unite a quelle già presenti.
+
+4) COPIE DI SICUREZZA
+    I dati sono salvati solo su questo iPhone, non si sincronizzano con altri dispositivi.
+    Se cancelli l'app o i dati di Safari, si perdono. Ogni tanto tocca "Copia di sicurezza"
+    e salva il file in Files o iCloud Drive. Se hai poche foto, il file resta leggero.
+    Se non usi l'app per molte settimane, iOS può svuotare i dati dei siti web non
+    installati: da icona Home questo rischio è molto più basso, ma la copia resta la tutela.
+
+5) AGGIORNARLA
+    Se ricarichi online file nuovi, l'app si aggiorna da sola alla riapertura successiva
+    (a volte serve chiuderla e riaprirla due volte).
