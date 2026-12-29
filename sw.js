@@ -1,7 +1,7 @@
 /* Service worker del Diario di arrampicata.
    Serve l'app dalla cache (anche senza rete) e la aggiorna in background:
    le modifiche pubblicate compaiono alla riapertura successiva. */
-var APP = 'diario-app-v1', FONTS = 'diario-fonts-v1';
+var APP = 'diario-app-v2', FONTS = 'diario-fonts-v1';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {

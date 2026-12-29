@@ -30,6 +30,7 @@ img{max-width:100%}
   --bg:#F2F5F6; --card:#FFFFFF; --ink:#13202A; --muted:#566772; --line:#D8E0E4;
   --accent:#0A7A74; --accent-ink:#FFFFFF; --accent-soft:#DDF1EF;
   --s1:#0A7A74; --s2:#5A52D5; --good:#1E7B3C; --warn:#A8560B; --bad:#B3261E;
+  --out:#8A5A1C; --out-soft:#F4E9D6;
   --display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
   --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
@@ -38,6 +39,7 @@ img{max-width:100%}
     --bg:#0E1518; --card:#162027; --ink:#E7EEF1; --muted:#97A8B2; --line:#263741;
     --accent:#3FC6BC; --accent-ink:#06211F; --accent-soft:#17353A;
     --s1:#3FC6BC; --s2:#A3A0FF; --good:#5CD184; --warn:#F0A25A; --bad:#FF8A80;
+    --out:#E2B26B; --out-soft:#3A2D18;
     color-scheme:dark;
   }
 }
@@ -45,6 +47,7 @@ img{max-width:100%}
   --bg:#0E1518; --card:#162027; --ink:#E7EEF1; --muted:#97A8B2; --line:#263741;
   --accent:#3FC6BC; --accent-ink:#06211F; --accent-soft:#17353A;
   --s1:#3FC6BC; --s2:#A3A0FF; --good:#5CD184; --warn:#F0A25A; --bad:#FF8A80;
+    --out:#E2B26B; --out-soft:#3A2D18;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -195,6 +198,8 @@ svg{display:block;max-width:100%;height:auto}
 .chip{display:inline-block;padding:1px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;white-space:nowrap}
 .chip.top{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
 .chip.proj{border-style:dashed;color:var(--muted)}
+.chip.pl{border-color:transparent;background:var(--bg);color:var(--muted)}
+.chip.pl.out{background:var(--out-soft);color:var(--out)}
 .chip.ex{border-color:var(--warn);color:var(--warn)}
 .empty h2{margin-bottom:8px}
 .empty p{margin:0 0 14px;max-width:60ch}
@@ -210,6 +215,7 @@ svg{display:block;max-width:100%;height:auto}
 .acts{display:flex;flex-wrap:wrap;justify-content:flex-end}
 .gchip{display:grid;place-items:center;min-width:44px;height:36px;padding:0 6px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font:700 19px var(--display)}
 .kind{display:grid;place-items:center;width:44px;height:36px;border-radius:8px;border:2px solid var(--s1);font:700 14px var(--display);letter-spacing:.04em}
+.gchip.out{background:var(--out-soft);color:var(--out)}
 .kind.k-intermedia{border-color:var(--s2)}
 .prog{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
 .prog .t{font-weight:600;overflow-wrap:anywhere}
@@ -233,7 +239,7 @@ svg{display:block;max-width:100%;height:auto}
 <div class="shell">
   <header class="top">
     <div>
-      <p class="eyebrow">King Rock · il mio allenamento</p>
+      <p class="eyebrow">Il mio allenamento</p>
       <h1>Diario di arrampicata</h1>
     </div>
     <span class="status" id="status" role="status" data-s="load">Carico i dati…</span>
@@ -282,6 +288,7 @@ svg{display:block;max-width:100%;height:auto}
         <div class="card"><h2>Bollini chiusi nel tempo <span class="per"></span></h2><p class="chart-unit">Un punto per ogni bollino chiuso nel giorno, con il colore del cartellino. Le linee uniscono i punti dello stesso bollino.</p><div id="b-trend" class="trend"></div><div id="b-chart"></div></div>
         <div class="card"><h2>Chiusi per grado <span class="per"></span></h2><div id="b-bars"></div><p class="sumline" id="b-sum"></p></div>
       </div>
+      <div id="b-out"></div>
       <div id="b-proj"></div>
       <h2 class="sec">Diario dei blocchi</h2>
       <div id="b-log"></div>
@@ -291,7 +298,7 @@ svg{display:block;max-width:100%;height:auto}
       <div class="addbar"><button type="button" class="btn" data-act="addform" data-type="route" aria-expanded="false" aria-controls="form-route">+ Aggiungi via</button></div>
       <form class="card form" id="form-route" novalidate hidden></form>
       <div class="grid2">
-        <div class="card"><h2>Gradi chiusi nel tempo <span class="per"></span></h2><p class="chart-unit">Un punto per ogni grado chiuso nel giorno. Le linee uniscono i punti dello stesso grado.</p><div id="r-trend" class="trend"></div><div id="r-chart"></div></div>
+        <div class="card"><h2>Gradi chiusi nel tempo <span class="per"></span></h2><p class="chart-unit">Un punto per ogni grado chiuso nel giorno. Le linee uniscono i punti dello stesso grado. In marrone i gradi chiusi all’aperto.</p><div id="r-trend" class="trend"></div><div id="r-chart"></div></div>
         <div class="card"><h2>Chiuse per grado <span class="per"></span></h2><div id="r-bars"></div><p class="sumline" id="r-sum"></p></div>
       </div>
       <h2 class="sec">Diario delle vie</h2>
@@ -339,7 +346,7 @@ var COMP={k:'comp',n:'Comp style',r:'',c:'#E8479B',i:'#FFFFFF'};
 var BM={}; BOULDER.concat([COMP]).forEach(function(g){BM[g.k]=g});
 var TIERS=[['1'],['2','2+'],['3','3+'],['4','4+'],['5','5+'],['6','6+'],['7'],['comp']];
 // Vie: scala Fontainebleau
-var ROUTE=['3C','4A','4B','4C','5A','5B','5B+','5C','5C+','6A','6A+','6B','6B+','6C','6C+','7A','7A+','7B','7B+','7C','7C+','8A'];
+var ROUTE=['3C','4A','4B','4C','5A','5B','5B+','5C','5C+','6A','6A+','6B','6B+','6C','6C+','7A','7A+','7B','7B+','7C','7C+','8A','8A+','8B','8B+','8C','8C+','9A'];
 var B_RES=[{k:'flash',l:'Flash'},{k:'sent',l:'Chiuso'},{k:'project',l:'Non chiuso'}];
 var R_RES=[{k:'onsight',l:'A vista'},{k:'flash',l:'Flash'},{k:'worked',l:'Dopo lavoro'},{k:'project',l:'Non chiusa'}];
 var KIND={breve:'Resistenza breve',intermedia:'Resistenza intermedia'};
@@ -362,8 +369,11 @@ var fmtDur=function(s){s=Math.round(s);return s<60?s+' s':Math.floor(s/60)+':'+p
 var fmtClock=function(s){return Math.floor(s/60)+':'+pad(Math.round(s)%60)};
 var parseTime=function(str){str=String(str||'').trim();if(!str)return null;var m=str.match(/^(\d+):([0-5]?\d)$/);if(m)return parseInt(m[1],10)*60+parseInt(m[2],10);if(/^\d+$/.test(str))return parseInt(str,10);return null};
 var topped=function(e){return e.result!=='project'};
-var rankB=function(e){return BOULDER.findIndex(function(g){return g.k===e.grade})};
+var isOut=function(e){return !!e&&e.where==='outdoor'};
+var rankB=function(e){return isOut(e)?-1:BOULDER.findIndex(function(g){return g.k===e.grade})};
 var rankR=function(e){return ROUTE.indexOf(e.grade)};
+var rankO=function(e){return isOut(e)?ROUTE.indexOf(e.grade):-1};
+var nameKey=function(e){return lowName(e.name)+(isOut(e)?'@'+lowName(e.place):'')};
 var byDateDesc=function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0)};
 var plural=function(n,one,many){return n+' '+(n===1?one:many)};
 
@@ -379,13 +389,13 @@ var latestNamed={};
 var range=90;
 try{var r0=parseInt(localStorage.getItem(LS_RANGE),10);if([30,90,180,365,0].indexOf(r0)>=0)range=r0}catch(e){}
 
-function noteId(type,name){
-  var k=lowName(name),s=k.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60),x=0;
+function noteId(type,name,loc){
+  var k=lowName(name)+(loc&&loc.where==='outdoor'?'@'+lowName(loc.place):''),s=k.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60),x=0;
   for(var i=0;i<k.length;i++){x=(x*31+k.charCodeAt(i))>>>0}
   return type+'-'+(s||'x')+'-'+x.toString(36);
 }
-async function saveNote(type,name,text,photos){
-  var id=noteId(type,name);photos=photos||[];
+async function saveNote(type,name,text,photos,loc){
+  var id=noteId(type,name,loc);photos=photos||[];
   if(text||photos.length)S.notes[id]={id:id,type:type,name:name,text:text,photos:photos,updatedAt:Date.now()};else delete S.notes[id];
   if(S.mode==='cloud'){
     var d=S.db.collection('notes').doc(id);
@@ -490,6 +500,11 @@ function fixedField(){return '<label>Note fisse<textarea name="fixed" rows="3" p
  '<div class="actions"><button type="button" class="btn ghost" data-act="addphoto">Aggiungi foto</button></div>'+
  '<input class="sr" type="file" name="photofiles" accept="image/*" multiple tabindex="-1" aria-hidden="true">'+
  '<p class="hint" data-photohint></p></div>'}
+function whereBlock(type){
+  return '<fieldset><legend>Dove</legend><div class="pills">'+pill('where','gym','Palestra')+pill('where','outdoor',type==='boulder'?'Boulder all’aperto':'Falesia')+'</div></fieldset>'+
+   '<div class="fields"><label><span data-placetext>Palestra</span><input type="text" name="place" maxlength="80" autocomplete="off" list="places-gym" placeholder="es. King Rock"></label></div>';
+}
+function gradeOpts(){return '<option value="">Scegli…</option>'+ROUTE.map(function(g){return '<option value="'+g+'">'+g+'</option>'}).join('')}
 function formCircuit(){
   var dots=TIERS.filter(function(t){return t[0]!=='comp'}).map(function(t){return '<span class="tier">'+t.map(function(k){var g=BM[k];
     var lab=k.replace('+','<small>+</small>'),nm='Bollino '+k+', '+g.n;
@@ -519,9 +534,11 @@ function formBoulder(){
     return '<label class="tag" title="'+esc(nm)+'"><input class="sr" type="radio" name="grade" value="'+k+'" aria-label="'+esc(nm)+'"><span class="dot" style="--c:'+g.c+';--t:'+g.i+'">'+lab+'</span></label>'}).join('')+'</span>'}).join('');
   return ''+
  '<h2 data-new="Nuovo blocco" data-edit="Modifica blocco">Nuovo blocco</h2>'+
- '<div class="fields"><label>Data<input type="date" name="date"></label>'+
+ whereBlock('boulder')+
+ '<div class="fields" data-namefields><label>Data<input type="date" name="date"></label>'+
  '<label>Nome o posizione<input type="text" name="name" maxlength="80" autocomplete="off" placeholder="es. settore 3, blocco con il tetto (te lo ricordo la prossima volta)"></label></div>'+
- '<fieldset><legend>Cartellino sul top</legend><div class="tags">'+dots+'</div><p class="hint" data-hint></p></fieldset>'+
+ '<fieldset data-gymonly><legend>Cartellino sul top</legend><div class="tags">'+dots+'</div><p class="hint" data-hint></p></fieldset>'+
+ '<div class="fields" data-outonly hidden><label>Grado (Fontainebleau)<select name="ograde">'+gradeOpts()+'</select></label></div>'+
  '<fieldset><legend>Esito</legend><div class="pills">'+B_RES.map(function(r){return pill('result',r.k,r.l)}).join('')+'</div></fieldset>'+
  '<div class="proj" data-project hidden><div class="fields"><label>Movimenti del blocco<input type="number" name="bMoves" min="1" max="200" inputmode="numeric" placeholder="es. 12"></label>'+
  '<label>Arrivato al movimento<input type="number" name="bReached" min="0" max="200" inputmode="numeric" placeholder="es. 7"></label></div>'+
@@ -531,7 +548,8 @@ function formBoulder(){
  formTail('Salva blocco','Salva modifiche','Annulla modifica');}
 function formRoute(){return ''+
  '<h2 data-new="Nuova via" data-edit="Modifica via">Nuova via</h2>'+
- '<div class="fields"><label>Data<input type="date" name="date"></label>'+
+ whereBlock('route')+
+ '<div class="fields" data-namefields><label>Data<input type="date" name="date"></label>'+
  '<label>Nome o linea<input type="text" name="name" maxlength="80" autocomplete="off" placeholder="es. linea 14, parete strapiombante"></label>'+
  '<label>Grado (Fontainebleau)<select name="grade"><option value="">Scegli…</option>'+ROUTE.map(function(g){return '<option value="'+g+'">'+g+'</option>'}).join('')+'</select></label>'+
  '<label>Tentativi<input type="number" name="attempts" min="1" max="99" value="1" inputmode="numeric"></label></div>'+
@@ -541,22 +559,36 @@ function formRoute(){return ''+
 forms.circuit.innerHTML=formCircuit();forms.boulder.innerHTML=formBoulder();forms.route.innerHTML=formRoute();
 
 var el=function(f,n){return f.elements.namedItem(n)};
-function entriesNamed(type,name){
+function entriesNamed(type,name,loc){
   var k=lowName(name);if(!k)return [];
-  return S.items.filter(function(e){return e.type===type&&lowName(e.name)===k}).sort(byDateDesc);
+  var out=isOut(loc),pk=out?lowName(loc.place):'';
+  return S.items.filter(function(e){return e.type===type&&lowName(e.name)===k&&isOut(e)===out&&(!out||lowName(e.place)===pk)}).sort(byDateDesc);
+}
+function whereVal(f){var c=$('input[name=where]:checked',f);return c?c.value:''}
+function formLoc(type){
+  if(type==='circuit')return null;
+  var f=forms[type];return {where:whereVal(f)||'gym',place:el(f,'place').value.trim()};
 }
 function updateNameLists(){
   ['circuit','boulder','route'].forEach(function(type){
     var dl=$('#names-'+type);if(!dl)return;
-    var seen={},out=[];
-    S.items.filter(function(e){return e.type===type&&e.name}).sort(byDateDesc).forEach(function(e){
-      var k=lowName(e.name);if(!seen[k]){seen[k]=1;out.push(e.name)}
+    var loc=formLoc(type),out=isOut(loc),seen={},o=[];
+    var list=S.items.filter(function(e){return e.type===type&&e.name&&isOut(e)===out}).sort(byDateDesc);
+    if(loc&&loc.place){var pk=lowName(loc.place),here=list.filter(function(e){return lowName(e.place)===pk});if(here.length)list=here}
+    list.forEach(function(e){var k=lowName(e.name);if(!seen[k]){seen[k]=1;o.push(e.name)}});
+    dl.innerHTML=o.map(function(n){return '<option value="'+esc(n)+'"></option>'}).join('');
+  });
+  ['gym','outdoor'].forEach(function(w){
+    var dl=$('#places-'+w);if(!dl)return;
+    var seen={},o=[];
+    S.items.filter(function(e){return e.type!=='circuit'&&e.place&&(e.where==='outdoor')===(w==='outdoor')}).sort(byDateDesc).forEach(function(e){
+      var k=lowName(e.place);if(!seen[k]){seen[k]=1;o.push(e.place)}
     });
-    dl.innerHTML=out.map(function(n){return '<option value="'+esc(n)+'"></option>'}).join('');
+    dl.innerHTML=o.map(function(n){return '<option value="'+esc(n)+'"></option>'}).join('');
   });
 }
 function lastTimeText(type,e){
-  var when=fmtDay(e.date),what;
+  var when=fmtDay(e.date)+(e.place?' · '+e.place:''),what;
   if(type==='circuit'){
     var m=cMode(e);
     what=m==='time'?fmtDur(e.lapTime||0)+' × '+e.laps+' giri':m==='grade'?'bollino '+e.grade+', '+e.reps+' ripetizioni':e.moves+' mov × '+e.laps+' giri';
@@ -565,7 +597,7 @@ function lastTimeText(type,e){
     what=e.grade+' · '+(rs?rs.l.toLowerCase():'')+', '+plural(e.attempts||1,'tentativo','tentativi');
     if(type==='boulder'&&e.result==='project'&&e.bMoves>0)what+=', arrivato al movimento '+e.bReached+' di '+e.bMoves;
   }
-  return 'Già registrato '+plural(entriesNamed(type,e.name).length,'volta','volte')+'. Ultima volta: '+when+' · '+what;
+  return 'Già registrato '+plural(entriesNamed(type,e.name,e).length,'volta','volte')+'. Ultima volta: '+when+' · '+what;
 }
 function photoSrc(id){return S.photoUrl[id]||('/_blob/'+id)}
 function renderPhotoStrip(type){
@@ -623,7 +655,7 @@ function openZoom(src){var lb=$('#lightbox');$('img',lb).src=src;lb.hidden=false
 function closeZoom(){var lb=$('#lightbox');lb.hidden=true;$('img',lb).removeAttribute('src')}
 function syncFixed(type){
   var f=forms[type],ta=el(f,'fixed'),name=el(f,'name').value,st=fixedState[type],hint=$('[data-fixedhint]',f);
-  var id=name.trim()?noteId(type,name):null;
+  var id=name.trim()?noteId(type,name,formLoc(type)):null;
   var rec=id&&S.notes[id]?S.notes[id]:null;
   var stored=rec?rec.text||'':'',sp=rec&&rec.photos?rec.photos.slice():[];
   var same=function(a,b){return JSON.stringify(a)===JSON.stringify(b)};
@@ -639,16 +671,36 @@ function syncFixed(type){
   var has=stored||sp.length;
   hint.textContent=!id?'Dai un nome per poter salvare le note fisse'+(S.assets?' e le foto':'')+'.':has?'Note salvate per questo nome. Modificale e salva per aggiornarle.':'Si salvano insieme alla voce e restano legate al nome.';
 }
+var touched={boulder:false,route:false};
+function applyWhere(f,type){
+  var out=(whereVal(f)||'gym')==='outdoor',pi=el(f,'place');
+  $('[data-placetext]',f).textContent=!out?'Palestra':type==='boulder'?'Zona di boulder':'Falesia';
+  pi.placeholder=!out?'es. King Rock':type==='boulder'?'es. Fontainebleau':'es. Arco';
+  pi.setAttribute('list','places-'+(out?'outdoor':'gym'));
+  $$('[data-gymonly]',f).forEach(function(n){n.hidden=out});
+  $$('[data-outonly]',f).forEach(function(n){n.hidden=!out});
+}
+function setWhere(f,type,w){
+  var r=$('input[name=where][value='+w+']',f);if(r)r.checked=true;
+  applyWhere(f,type);updateNameLists();
+}
+function gradeCtl(f,type){return type==='boulder'&&whereVal(f)==='outdoor'?el(f,'ograde'):el(f,'grade')}
+function lastLoc(type){
+  var l=S.items.filter(function(e){return e.type===type&&e.place}).sort(byDateDesc)[0];
+  return l?{where:l.where||'gym',place:l.place}:{where:'gym',place:''};
+}
+function setWhereDefaults(type){var f=forms[type],d=lastLoc(type);setWhere(f,type,d.where);el(f,'place').value=d.place}
 function onNameInput(type){
   syncFixed(type);
-  var f=forms[type],hint=$('[data-last]',f),list=entriesNamed(type,el(f,'name').value);
+  var f=forms[type],hint=$('[data-last]',f),list=entriesNamed(type,el(f,'name').value,formLoc(type));
   if(!list.length){hint.textContent='';return}
   var last=list[0];
   hint.textContent=lastTimeText(type,last);
   if(editing[type])return;
   if(type==='boulder'&&!el(f,'bMoves').value){var wm=list.find(function(x){return x.bMoves>0});if(wm)el(f,'bMoves').value=wm.bMoves}
   if(type!=='circuit'){
-    if(!el(f,'grade').value){el(f,'grade').value=last.grade;if(type==='boulder')$('[data-hint]',f).textContent=gradeHint(last.grade)}
+    var gc=gradeCtl(f,type);
+    if(!gc.value){gc.value=last.grade;if(type==='boulder'&&!isOut(last))$('[data-hint]',f).textContent=gradeHint(last.grade)}
   }else if(!el(f,'mode').value||!$$('input[name=kind]:checked',f).length){
     if(!$$('input[name=kind]:checked',f).length)el(f,'kind').value=last.kind;
     if(!$$('input[name=mode]:checked',f).length){el(f,'mode').value=cMode(last);applyMode(f)}
@@ -660,13 +712,15 @@ function onNameInput(type){
   n.setAttribute('list','names-'+type);n.setAttribute('autocomplete','off');
   var dl=document.createElement('datalist');dl.id='names-'+type;document.body.appendChild(dl);
   var hint=document.createElement('p');hint.className='hint';hint.setAttribute('data-last','');
-  $('.fields',f).insertAdjacentElement('afterend',hint);
+  ($('[data-namefields]',f)||$('.fields',f)).insertAdjacentElement('afterend',hint);
 });
+['gym','outdoor'].forEach(function(w){var dl=document.createElement('datalist');dl.id='places-'+w;document.body.appendChild(dl)});
 function gradeHint(k){var g=BM[k];if(!g)return 'Scegli il cartellino che trovi sul top del blocco.';if(k==='comp')return 'Comp style: nessun grado numerico.';return 'Cartellino '+k+' · '+g.n+(g.r?' · equivale a '+g.r:'')}
 function applyResult(f){var r=$('input[name=result]:checked',f),b=$('[data-project]',f);if(b)b.hidden=!(r&&r.value==='project')}
 function applyMode(f){var m=el(f,'mode').value||'moves';$$('[data-mode]',f).forEach(function(g){g.hidden=g.getAttribute('data-mode')!==m})}
 function resetForm(type,keepDate,full){
   var f=forms[type];var date=el(f,'date').value;
+  var w0=type!=='circuit'?whereVal(f):'',p0=type!=='circuit'?el(f,'place').value:'';
   el(f,'notes').value='';$('.err',f).textContent='';
   discardFresh(type);el(f,'fixed').value='';fixedState[type]=newFixed();syncFixed(type);
   if(type==='circuit'){
@@ -683,10 +737,12 @@ function resetForm(type,keepDate,full){
     $$('input[type=radio]',f).forEach(function(r){r.checked=false});
     el(f,'name').value='';el(f,'attempts').value=1;
     if(type==='route')el(f,'grade').value='';
-    if(type==='boulder'){$('[data-hint]',f).textContent=gradeHint('');el(f,'bMoves').value='';el(f,'bReached').value='';applyResult(f)}
+    if(type==='boulder'){$('[data-hint]',f).textContent=gradeHint('');el(f,'bMoves').value='';el(f,'bReached').value='';el(f,'ograde').value='';applyResult(f)}
+    if(full){setWhereDefaults(type);touched[type]=false}else{setWhere(f,type,w0||'gym');el(f,'place').value=p0}
   }
   el(f,'date').value=keepDate&&date?date:todayIso();
   var lh=$('[data-last]',f);if(lh)lh.textContent='';
+  syncFixed(type);
 }
 function setEditUi(type,on){
   var f=forms[type];
@@ -697,8 +753,13 @@ function readForm(type){
   var f=forms[type];var v=function(n){var c=el(f,n);return c?String(c.value||''):''};
   var old=editing[type]?S.items.find(function(x){return x.id===editing[type]}):null;
   var e={id:editing[type]||newId(),type:type,date:v('date'),name:v('name').trim(),notes:v('notes').trim(),createdAt:old&&old.createdAt?old.createdAt:Date.now()};
-  if(e.name){var prior=entriesNamed(type,e.name).filter(function(x){return x.id!==e.id});if(prior.length)e.name=prior[0].name}
+  if(type!=='circuit'){
+    e.where=v('where')||'gym';e.place=v('place').trim();
+    if(e.place){var pp=S.items.find(function(x){return x.type!=='circuit'&&x.place&&isOut(x)===isOut(e)&&lowName(x.place)===lowName(e.place)&&x.id!==e.id});if(pp)e.place=pp.place}
+  }
+  if(e.name){var prior=entriesNamed(type,e.name,e).filter(function(x){return x.id!==e.id});if(prior.length)e.name=prior[0].name}
   if(!e.date)return {err:'Scegli la data.'};
+  if(type!=='circuit'&&!e.place)return {err:e.where==='outdoor'?(type==='boulder'?'Scrivi in quale zona di boulder ti sei allenato.':'Scrivi in quale falesia ti sei allenato.'):'Scrivi in quale palestra ti sei allenato.'};
   if(type==='circuit'){
     e.mode=v('mode');e.kind=v('kind');
     e.rest=v('rest')===''?null:parseInt(v('rest'),10);e.rpe=parseInt(v('rpe'),10)||null;
@@ -718,8 +779,8 @@ function readForm(type){
       if(!(e.reps>0))return {err:'Inserisci quante ripetizioni hai fatto.'};
     }
   }else{
-    e.grade=v('grade');e.result=v('result');e.attempts=Math.max(1,parseInt(v('attempts'),10)||1);
-    if(!e.grade)return {err:type==='boulder'?'Scegli il cartellino del blocco.':'Scegli il grado della via.'};
+    e.grade=type==='boulder'&&e.where==='outdoor'?v('ograde'):v('grade');e.result=v('result');e.attempts=Math.max(1,parseInt(v('attempts'),10)||1);
+    if(!e.grade)return {err:type==='boulder'?(e.where==='outdoor'?'Scegli il grado del blocco.':'Scegli il cartellino del blocco.'):'Scegli il grado della via.'};
     if(!e.result)return {err:'Scegli l’esito.'};
     if(type==='boulder'&&e.result==='project'){
       e.bMoves=parseInt(v('bMoves'),10);e.bReached=parseInt(v('bReached'),10);
@@ -741,8 +802,9 @@ function fillForm(type,e){
     el(f,'rest').value=e.rest==null?'':e.rest;el(f,'rpe').value=e.rpe||6;el(f,'rpeOut').value=String(e.rpe||6);
     applyMode(f);
   }else{
-    el(f,'grade').value=e.grade;el(f,'result').value=e.result;el(f,'attempts').value=e.attempts||1;
-    if(type==='boulder'){$('[data-hint]',f).textContent=gradeHint(e.grade);el(f,'bMoves').value=e.bMoves>0?e.bMoves:'';el(f,'bReached').value=e.bMoves>0?e.bReached:'';applyResult(f)}
+    setWhere(f,type,e.where||'gym');el(f,'place').value=e.place||'';touched[type]=true;
+    gradeCtl(f,type).value=e.grade;el(f,'result').value=e.result;el(f,'attempts').value=e.attempts||1;
+    if(type==='boulder'){$('[data-hint]',f).textContent=isOut(e)?gradeHint(''):gradeHint(e.grade);el(f,'bMoves').value=e.bMoves>0?e.bMoves:'';el(f,'bReached').value=e.bMoves>0?e.bReached:'';applyResult(f)}
   }
 }
 function startEdit(type,id){
@@ -771,9 +833,9 @@ async function onSubmit(type,ev){
   var wasEdit=!!editing[type];
   try{
     await saveEntries([r.entry]);
-    var nid=r.entry.name?noteId(type,r.entry.name):null,rec=(nid&&S.notes[nid])||{},sp=rec.photos||[];
+    var nid=r.entry.name?noteId(type,r.entry.name,r.entry):null,rec=(nid&&S.notes[nid])||{},sp=rec.photos||[];
     if(nid&&(fx!==(rec.text||'')||JSON.stringify(st.photos)!==JSON.stringify(sp))){
-      await saveNote(type,r.entry.name,fx,st.photos.slice());
+      await saveNote(type,r.entry.name,fx,st.photos.slice(),r.entry);
       st.fresh=[];render();
       if(S.assets)sp.filter(function(id){return st.photos.indexOf(id)<0}).forEach(function(id){S.assets.delete(id).catch(function(){})});
     }
@@ -786,12 +848,14 @@ async function onSubmit(type,ev){
   var f=forms[type];
   el(f,'date').value=todayIso();
   if(type==='circuit'){el(f,'mode').value='moves';applyMode(f)}
+  if(type!=='circuit')setWhere(f,type,'gym');
   f.addEventListener('submit',function(ev){onSubmit(type,ev)});
   $('[data-cancel]',f).addEventListener('click',function(){cancelEdit(type)});
   f.addEventListener('change',function(ev){
     var t=ev.target;
     if(t.name==='grade'&&type!=='route')$('[data-hint]',f).textContent=gradeHint(t.value);
     if(t.name==='mode')applyMode(f);
+    if(t.name==='where'){touched[type]=true;applyWhere(f,type);updateNameLists();onNameInput(type)}
     if(t.name==='photofiles')addPhotos(type,t);
     if(t.name==='result'&&(t.value==='flash'||t.value==='onsight'))el(f,'attempts').value=1;
     if(t.name==='result'&&type==='boulder'){applyResult(f);onNameInput(type)}
@@ -799,6 +863,7 @@ async function onSubmit(type,ev){
   f.addEventListener('input',function(ev){
     if(ev.target.name==='rpe')el(f,'rpeOut').value=ev.target.value;
     if(ev.target.name==='name')onNameInput(type);
+    if(ev.target.name==='place'){touched[type]=true;updateNameLists();onNameInput(type)}
   });
 });
 $('[data-hint]',forms.boulder).textContent=gradeHint('');
@@ -873,11 +938,15 @@ var fmtLong=function(t){return new Date(t).toLocaleDateString('it-IT',{day:'nume
 
 /* ---------- diario (righe) ---------- */
 function actsHtml(id){return '<div class="acts"><button type="button" class="link-btn" data-act="edit" data-id="'+id+'">Modifica</button><button type="button" class="link-btn" data-act="del" data-id="'+id+'">Elimina</button></div>'}
+function placeChip(e){
+  var p=String(e.place||'').trim();if(!p)return '';
+  return '<span class="chip pl'+(isOut(e)?' out':'')+'" title="'+(isOut(e)?'All’aperto':'Palestra')+'">'+esc(p)+'</span>';
+}
 function exChip(e){return e.example?'<span class="chip ex">esempio</span>':''}
 function gradeLabel(k){return k==='comp'?'C':String(k).replace('+','<small>+</small>')}
 function thumbsHtml(e){
   if(!latestNamed[e.id])return '';
-  var rec=S.notes[noteId(e.type,e.name)];
+  var rec=S.notes[noteId(e.type,e.name,e)];
   if(!rec||!rec.photos||!rec.photos.length)return '';
   return '<div class="thumbs">'+rec.photos.map(function(id){var u=esc(photoSrc(id));return '<img class="th" src="'+u+'" alt="Foto di '+esc(e.name)+'" loading="lazy" data-act="zoom" data-src="'+u+'">'}).join('')+'</div>';
 }
@@ -885,15 +954,15 @@ function rowHtml(e){
   var lead,title,meta,note=e.notes?'<p class="note-t">'+esc(e.notes)+'</p>':'';
   if(e.type==='boulder'){
     var g=BM[e.grade]||{c:'#888',i:'#fff'};var res=B_RES.find(function(r){return r.k===e.result})||{l:''};
-    lead='<span class="dot sm" style="--c:'+g.c+';--t:'+g.i+'" title="'+esc(gradeHint(e.grade))+'">'+gradeLabel(e.grade)+'</span>';
+    lead=isOut(e)?'<span class="gchip out" title="Grado Fontainebleau">'+esc(e.grade)+'</span>':'<span class="dot sm" style="--c:'+g.c+';--t:'+g.i+'" title="'+esc(gradeHint(e.grade))+'">'+gradeLabel(e.grade)+'</span>';
     title=e.name||'Blocco senza nome';
-    meta='<span class="chip '+(topped(e)?'top':'proj')+'">'+esc(res.l)+'</span><span>'+plural(e.attempts||1,'tentativo','tentativi')+'</span>'+(g.r?'<span>'+g.r+'</span>':'')+(e.result==='project'&&e.bMoves>0?'<span>movimento <b>'+e.bReached+'</b> di '+e.bMoves+'</span>':'')+exChip(e);
+    meta='<span class="chip '+(topped(e)?'top':'proj')+'">'+esc(res.l)+'</span>'+placeChip(e)+'<span>'+plural(e.attempts||1,'tentativo','tentativi')+'</span>'+(!isOut(e)&&g.r?'<span>'+g.r+'</span>':'')+(e.result==='project'&&e.bMoves>0?'<span>movimento <b>'+e.bReached+'</b> di '+e.bMoves+'</span>':'')+exChip(e);
     if(e.result==='project'&&e.bMoves>0)note=pbarHtml(e.bReached,e.bMoves)+note;
   }else if(e.type==='route'){
     var rs=R_RES.find(function(r){return r.k===e.result})||{l:''};
-    lead='<span class="gchip">'+esc(e.grade)+'</span>';
+    lead='<span class="gchip'+(isOut(e)?' out':'')+'">'+esc(e.grade)+'</span>';
     title=e.name||'Via senza nome';
-    meta='<span class="chip '+(topped(e)?'top':'proj')+'">'+esc(rs.l)+'</span><span>'+plural(e.attempts||1,'tentativo','tentativi')+'</span>'+exChip(e);
+    meta='<span class="chip '+(topped(e)?'top':'proj')+'">'+esc(rs.l)+'</span>'+placeChip(e)+'<span>'+plural(e.attempts||1,'tentativo','tentativi')+'</span>'+exChip(e);
   }else{
     var m=cMode(e),gg=BM[e.grade];
     lead='<span class="kind k-'+e.kind+'" title="'+esc(KIND[e.kind]||'')+'">'+(e.kind==='breve'?'BR':'INT')+'</span>';
@@ -908,6 +977,11 @@ function rowHtml(e){
 }
 function daySummary(type,list){
   if(type==='circuit')return cTotals(list);
+  if(type==='boulder'){
+    var dn=list.filter(topped),gb=-1,ob=-1;
+    dn.forEach(function(e){gb=Math.max(gb,rankB(e));ob=Math.max(ob,rankO(e))});
+    return plural(dn.length,'chiuso','chiusi')+(gb>=0?' · max '+BOULDER[gb].k:'')+(ob>=0?' · max '+ROUTE[ob]+' all’aperto':'');
+  }
   var done=list.filter(topped);var rk=type==='boulder'?rankB:rankR,lab=type==='boulder'?function(i){return BOULDER[i].k}:function(i){return ROUTE[i]};
   var best=-1;done.forEach(function(e){var r=rk(e);if(r>best)best=r});
   return plural(done.length,'chiuso','chiusi')+(best>=0?' · max '+lab(best):'');
@@ -916,7 +990,7 @@ function logHtml(type){
   if(!S.ready)return loadMsg();
   var all=S.items.filter(function(e){return e.type===type}).sort(byDateDesc);
   if(!all.length)return '<p class="loadmsg">Nessuna voce ancora. Usa il modulo qui sopra per registrare la prima.</p>';
-  var seenN={};all.forEach(function(e){var k=lowName(e.name);if(k&&!seenN[k]){seenN[k]=1;latestNamed[e.id]=1}});
+  var seenN={};all.forEach(function(e){var k=nameKey(e);if(lowName(e.name)&&!seenN[k]){seenN[k]=1;latestNamed[e.id]=1}});
   var shown=all.slice(0,limits[type]),days=[],map={};
   shown.forEach(function(e){if(!map[e.date]){map[e.date]=[];days.push(e.date)}map[e.date].push(e)});
   var h=days.map(function(d){return '<section class="day"><h3><span>'+esc(fmtDay(d))+'</span><span>'+esc(daySummary(type,map[d]))+'</span></h3>'+map[d].map(rowHtml).join('')+'</section>'}).join('');
@@ -938,7 +1012,7 @@ function boulderProgress(w){
   var g={};
   S.items.forEach(function(e){
     if(e.type!=='boulder'||!e.name)return;
-    var k=lowName(e.name);(g[k]||(g[k]={name:e.name,list:[]})).list.push(e);
+    var k=nameKey(e);(g[k]||(g[k]={name:e.name,place:e.place,out:isOut(e),list:[]})).list.push(e);
   });
   var out=[];
   Object.keys(g).forEach(function(k){
@@ -960,8 +1034,8 @@ function renderBoulderProgress(){
   var P=S.ready?boulderProgress(windowOf()):[];
   if(!P.length){host.innerHTML='';return}
   host.innerHTML='<div class="card"><h2>Progressi sui blocchi in progetto <span class="perf">'+periodLabel()+'</span></h2>'+P.map(function(x){
-    var s=x.last,pct=Math.round(s.r/s.t*100),g=BM[x.grade];
-    var dot=g?'<span class="dot xs" style="--c:'+g.c+';--t:'+g.i+'">'+gradeLabel(x.grade)+'</span>':'';
+    var s=x.last,pct=Math.round(s.r/s.t*100),g=x.out?null:BM[x.grade];
+    var dot=x.out?'<span class="chip pl out">'+esc(x.grade)+'</span>':g?'<span class="dot xs" style="--c:'+g.c+';--t:'+g.i+'">'+gradeLabel(x.grade)+'</span>':'';
     var rows=x.sess.map(function(c,i){
       var p=i?x.sess[i-1]:null,ch;
       if(c.closed)ch='<span class="sd up">chiuso</span>';
@@ -972,22 +1046,20 @@ function renderBoulderProgress(){
       }
       return '<div class="sess"><b>'+esc(fmtShort(parse(c.e.date).getTime()))+'</b><span>'+(c.closed?'chiuso al top ('+c.t+' mov)':'movimento '+c.r+' di '+c.t)+'</span><span class="sds">'+ch+'</span></div>';
     }).reverse().join('');
-    return '<div class="prog"><div class="t"><span class="inl">'+dot+' '+esc(x.name)+'</span> '+(s.closed?'<span class="chip top">chiuso</span>':'<span class="chip proj">in corso</span>')+'</div>'+
+    return '<div class="prog"><div class="t"><span class="inl">'+dot+' '+esc(x.name)+'</span> '+placeChip({place:x.place,where:x.out?'outdoor':'gym'})+' '+(s.closed?'<span class="chip top">chiuso</span>':'<span class="chip proj">in corso</span>')+'</div>'+
       '<div class="meta">'+(s.closed?'Chiuso dopo '+plural(x.sess.length-1,'sessione','sessioni')+' di progressione':'Movimento '+s.r+' di '+s.t+' · '+plural(x.sess.length,'sessione','sessioni'))+'</div>'+
       '<div class="delta '+(s.closed?'up':'eq')+'">'+(s.closed?'✓':pct+'%')+'</div>'+pbarHtml(s.r,s.t)+
       '<details class="sessions"><summary>Sessioni ('+x.sess.length+')</summary>'+rows+'</details></div>';
   }).join('')+'</div>';
 }
-function renderGradeTab(type){
-  var isB=type==='boulder',p=isB?'b':'r',w=windowOf();
-  var chart=$('#'+p+'-chart'),bars=$('#'+p+'-bars'),sum=$('#'+p+'-sum'),log=$('#'+p+'-log');
-  log.innerHTML=logHtml(type);
-  if(!S.ready){chart.innerHTML=loadMsg();bars.innerHTML='';sum.textContent='';$('#'+p+'-trend').innerHTML='';if(isB)$('#b-proj').innerHTML='';return}
-  var inw=S.items.filter(function(e){return e.type===type&&inWin(e,w)});
-  var done=inw.filter(topped),rk=isB?rankB:rankR,lab=isB?function(i){return BOULDER[i].k}:function(i){return ROUTE[i]};
-  var today=parse(todayIso()).getTime(),groups={},minT=Infinity;
+function renderOutBoulder(w){
+  var host=$('#b-out');if(!host)return;
+  var inw=S.items.filter(function(e){return e.type==='boulder'&&isOut(e)&&inWin(e,w)});
+  if(!inw.length){host.innerHTML='';return}
+  var done=inw.filter(topped),lab=function(i){return ROUTE[i]},today=parse(todayIso()).getTime(),groups={},minT=Infinity,places={};
+  inw.forEach(function(e){if(e.place)places[e.place]=1});
   done.forEach(function(e){
-    var r=rk(e);if(r<0)return;
+    var r=rankO(e);if(r<0)return;
     var g=groups[r]||(groups[r]={r:r,days:{}});
     g.days[e.date]=(g.days[e.date]||0)+1;
     var t=parse(e.date).getTime();if(t<minT)minT=t;
@@ -997,7 +1069,35 @@ function renderGradeTab(type){
     var g=groups[k];
     return {color:'var(--muted)',points:Object.keys(g.days).sort().map(function(d){
       var t=parse(d).getTime(),n=g.days[d];
-      return {t:t,y:g.r,label:fmtLong(t)+' · '+lab(g.r)+': '+plural(n,isB?'chiuso':'chiusa',isB?'chiusi':'chiuse'),fill:isB?BOULDER[g.r].c:'var(--s1)'};
+      return {t:t,y:g.r,label:fmtLong(t)+' · '+lab(g.r)+': '+plural(n,'chiuso','chiusi'),fill:'var(--out)'};
+    })};
+  });
+  host.innerHTML='<div class="card"><h2>Boulder all’aperto <span class="per">'+periodLabel()+'</span></h2><p class="chart-unit">Grado Fontainebleau dei blocchi chiusi: un punto per ogni grado chiuso nel giorno. Le linee uniscono i punti dello stesso grado.</p><div class="trend" data-trend></div><div data-chart></div><p class="sumline" data-sum></p></div>';
+  $('[data-trend]',host).innerHTML=trendHtml(done,rankO,lab);
+  lineChart($('[data-chart]',host),series,{empty:'Nessun blocco chiuso all’aperto in questo periodo.',scale:gradeScale(lab,ROUTE.length),aria:'Gradi chiusi all’aperto nel tempo, '+periodLabel(),left:40,x:[xStart,today]});
+  var fl=done.filter(function(e){return e.result==='flash'}).length,np=inw.length-done.length,pl=Object.keys(places);
+  $('[data-sum]',host).textContent=plural(done.length,'chiuso','chiusi')+' · '+plural(fl,'flash','flash')+' · '+plural(np,'non chiuso','non chiusi')+(pl.length?' · '+pl.join(', '):'');
+}
+function renderGradeTab(type){
+  var isB=type==='boulder',p=isB?'b':'r',w=windowOf();
+  var chart=$('#'+p+'-chart'),bars=$('#'+p+'-bars'),sum=$('#'+p+'-sum'),log=$('#'+p+'-log');
+  log.innerHTML=logHtml(type);
+  if(!S.ready){chart.innerHTML=loadMsg();bars.innerHTML='';sum.textContent='';$('#'+p+'-trend').innerHTML='';if(isB){$('#b-proj').innerHTML='';$('#b-out').innerHTML=''}return}
+  var inw=S.items.filter(function(e){return e.type===type&&inWin(e,w)&&!(isB&&isOut(e))});
+  var done=inw.filter(topped),rk=isB?rankB:rankR,lab=isB?function(i){return BOULDER[i].k}:function(i){return ROUTE[i]};
+  var today=parse(todayIso()).getTime(),groups={},minT=Infinity;
+  done.forEach(function(e){
+    var r=rk(e);if(r<0)return;
+    var g=groups[r]||(groups[r]={r:r,days:{},out:{}});
+    g.days[e.date]=(g.days[e.date]||0)+1;if(isOut(e))g.out[e.date]=(g.out[e.date]||0)+1;
+    var t=parse(e.date).getTime();if(t<minT)minT=t;
+  });
+  var xStart=w.start===-Infinity?(isFinite(minT)?minT:today-29*DAY):w.start;
+  var series=Object.keys(groups).map(function(k){
+    var g=groups[k];
+    return {color:'var(--muted)',points:Object.keys(g.days).sort().map(function(d){
+      var t=parse(d).getTime(),n=g.days[d],no=g.out[d]||0;
+      return {t:t,y:g.r,label:fmtLong(t)+' · '+lab(g.r)+': '+plural(n,isB?'chiuso':'chiusa',isB?'chiusi':'chiuse')+(no?' ('+no+' all’aperto)':''),fill:isB?BOULDER[g.r].c:(no===n?'var(--out)':'var(--s1)')};
     })};
   });
   $('#'+p+'-trend').innerHTML=trendHtml(done,rk,lab);
@@ -1008,7 +1108,7 @@ function renderGradeTab(type){
   bars.innerHTML=rows.length?barsHtml(rows):'<p class="chart-empty">Ancora nessun dato in questo periodo.</p>';
   var fl=done.filter(function(e){return e.result==='flash'||e.result==='onsight'}).length,np=inw.length-done.length;
   sum.textContent=inw.length?plural(done.length,isB?'chiuso':'chiusa',isB?'chiusi':'chiuse')+' · '+plural(fl,'flash','flash')+(isB?'':' o a vista')+' · '+plural(np,isB?'non chiuso':'non chiusa',isB?'non chiusi':'non chiuse'):'';
-  if(isB)renderBoulderProgress();
+  if(isB){renderOutBoulder(w);renderBoulderProgress()}
 }
 var CC={
   moves:{l:'Movimenti per giro',r:'Giri completati',ul:'Un punto per ogni circuito fatto nel giorno. Le linee uniscono i punti con lo stesso numero di movimenti.',ur:'Giri fatti con quel numero di movimenti, giorno per giorno.',e:'Nessun circuito a movimenti in questo periodo.'},
@@ -1129,9 +1229,9 @@ function renderCircuits(){
 function metrics(items,w){
   var inw=items.filter(function(e){return inWin(e,w)});
   var days={};inw.forEach(function(e){days[e.date]=1});
-  var b=inw.filter(function(e){return e.type==='boulder'&&topped(e)}),r=inw.filter(function(e){return e.type==='route'&&topped(e)}),c=inw.filter(function(e){return e.type==='circuit'});
+  var bo=inw.filter(function(e){return e.type==='boulder'&&topped(e)&&isOut(e)}),b=inw.filter(function(e){return e.type==='boulder'&&topped(e)}),r=inw.filter(function(e){return e.type==='route'&&topped(e)}),c=inw.filter(function(e){return e.type==='circuit'});
   var mx=function(list,rk,lab){var best=-1;list.forEach(function(e){var x=rk(e);if(x>best)best=x});return best<0?'':lab(best)};
-  return {days:Object.keys(days).length,b:b.length,bMax:mx(b,rankB,function(i){return BOULDER[i].k}),r:r.length,rMax:mx(r,rankR,function(i){return ROUTE[i]}),c:c.length,cTot:cTotals(c)};
+  return {days:Object.keys(days).length,b:b.length,bMax:mx(b,rankB,function(i){return BOULDER[i].k}),bOMax:mx(bo,rankO,function(i){return ROUTE[i]}),r:r.length,rMax:mx(r,rankR,function(i){return ROUTE[i]}),c:c.length,cTot:cTotals(c)};
 }
 function renderOverview(){
   var host=$('#ov-body');
@@ -1144,7 +1244,7 @@ function renderOverview(){
   var cell=function(l,v,sub,pv){return '<div class="metric"><div class="ml">'+l+'</div><div class="mv">'+v+'</div><div class="ms">'+(sub||'')+(pv!=null?(sub?' · ':'')+'prima: '+pv:'')+'</div></div>'};
   var h='<h2>Riepilogo <span class="perf">ultimi 30 giorni</span></h2><div class="metrics" style="margin-top:12px">'+
     cell('Giorni di allenamento',cur.days,'',prev&&prev.days)+
-    cell('Blocchi chiusi',cur.b,cur.bMax?'massimo '+cur.bMax:'',prev&&prev.b)+
+    cell('Blocchi chiusi',cur.b,(cur.bMax?'massimo '+cur.bMax:'')+(cur.bOMax?(cur.bMax?' · ':'')+'all’aperto '+cur.bOMax:''),prev&&prev.b)+
     cell('Vie chiuse',cur.r,cur.rMax?'massimo '+cur.rMax:'',prev&&prev.r)+
     cell('Circuiti',cur.c,cur.cTot,prev&&prev.c)+
     '</div>';
@@ -1155,9 +1255,9 @@ function renderOverview(){
     var tl=e.type==='boulder'?'Boulder':e.type==='route'?'Via':'Circuito';
     var ti=e.type==='circuit'?(e.name||(cMode(e)==='grade'?'Ripetizioni':'Circuito')):(e.name||(e.type==='boulder'?'Blocco senza nome':'Via senza nome'));
     var gb='';
-    if(e.type==='route')gb='<span class="gchip" title="Grado Fontainebleau">'+esc(e.grade)+'</span>';
+    if(e.type==='route'||(e.type==='boulder'&&isOut(e)))gb='<span class="gchip'+(isOut(e)?' out':'')+'" title="Grado Fontainebleau">'+esc(e.grade)+'</span>';
     else if((e.type==='boulder'||(e.type==='circuit'&&cMode(e)==='grade'))&&BM[e.grade])gb='<span class="dot sm" style="--c:'+BM[e.grade].c+';--t:'+BM[e.grade].i+'" title="'+esc(gradeHint(e.grade))+'">'+gradeLabel(e.grade)+'</span>';
-    return '<article class="note"><div class="nh"><span class="chip">'+tl+'</span>'+gb+'<b>'+esc(ti)+'</b>'+exChip(e)+'<span class="dt">'+esc(fmtDay(e.date))+'</span></div><p>'+esc(e.notes)+'</p></article>';
+    return '<article class="note"><div class="nh"><span class="chip">'+tl+'</span>'+gb+placeChip(e)+'<b>'+esc(ti)+'</b>'+exChip(e)+'<span class="dt">'+esc(fmtDay(e.date))+'</span></div><p>'+esc(e.notes)+'</p></article>';
   }).join(''):'<p class="loadmsg">Scrivi qualche impressione nei moduli e la ritrovi qui.</p>';
   host.innerHTML=h;
   renderCircuitCharts($('#oc-chart1'),$('#oc-chart2'),true);
@@ -1179,6 +1279,7 @@ function renderBanner(){
   $('#banner').innerHTML=n?'<div class="banner"><span>Stai guardando dati di esempio ('+n+' voci).</span><button type="button" class="btn ghost" data-act="examples-clear">Elimina gli esempi</button></div>':'';
 }
 function render(){
+  ['boulder','route'].forEach(function(t){if(S.ready&&!touched[t]&&!editing[t])setWhereDefaults(t)});
   updateNameLists();
   renderStatus();renderBanner();
   $$('.per').forEach(function(n){n.textContent=periodLabel()});
@@ -1208,7 +1309,7 @@ function makeExamples(){
   var seed=11;var rnd=function(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
   var pick=function(a){return a[Math.floor(rnd()*a.length)]};
   var out=[],n=0,now=Date.now();
-  var mk=function(o){n++;out.push(Object.assign({id:'ex'+n.toString(36)+Math.floor(rnd()*1e6).toString(36),example:true,createdAt:now+n,notes:''},o))};
+  var mk=function(o){n++;out.push(Object.assign({id:'ex'+n.toString(36)+Math.floor(rnd()*1e6).toString(36),example:true,createdAt:now+n,notes:''},o.type==='circuit'||o.where?{}:{where:'gym',place:'King Rock'},o))};
   var ago=function(d){var x=new Date();x.setDate(x.getDate()-d);return iso(x)};
   var sessions=[56,52,49,45,42,38,35,31,28,24,21,17,14,10,7,3];
   var bN=['Piedi precisi, serve più fiducia sul tallone.','Sbagliato il metodo al primo tentativo, poi è uscito.','Finale dinamico, da ripetere.','Prese piccole, dita stanche.','Fluido, sembrava più facile del cartellino.'];
@@ -1231,6 +1332,10 @@ function makeExamples(){
       var hr=rnd()<.4?'project':'worked';
       mk({type:'route',date:date,grade:ROUTE[rb],result:hr,attempts:hr==='project'?2:2+Math.floor(rnd()*3),name:'',notes:pick(rN)});
     }
+    if(i%5===4){
+      mk({type:'route',date:date,where:'outdoor',place:'Falesia di prova',grade:ROUTE[11+Math.round(p*3)],result:'worked',attempts:3,name:'Spigolo di prova',notes:'Via esempio: sequenza chiara dopo il secondo rinvio.'});
+      mk({type:'boulder',date:date,where:'outdoor',place:'Zona di prova',grade:ROUTE[11+Math.round(p*2)],result:rnd()<.5?'flash':'sent',attempts:1+Math.floor(rnd()*3),name:'Blocco di prova',notes:''});
+    }
     if(i%2===1){
       mk({type:'circuit',mode:'moves',date:date,kind:'breve',name:'Circuito verde, parete 2',moves:14,laps:3+Math.floor(p*3),rest:120-Math.round(p*30),rpe:7+Math.floor(rnd()*2),notes:rnd()<.6?pick(cN):''});
       if(i%4===3)mk({type:'circuit',mode:'moves',date:date,kind:'intermedia',name:'Circuito blu, parete 4',moves:26,laps:2+Math.floor(p*3),rest:180-Math.round(p*30),rpe:8,notes:rnd()<.6?pick(cN):''});
@@ -1241,10 +1346,10 @@ function makeExamples(){
   return out;
 }
 function toCsv(items){
-  var cols=['date','type','mode','name','grade','result','attempts','bMoves','bReached','kind','moves','laps','reps','rest','lapTime','rpe','notes'];
-  var head=['data','tipo','tipologia_circuito','nome','grado','esito','tentativi','movimenti_blocco','arrivato_al_movimento','tipo_resistenza','movimenti_per_giro','giri','ripetizioni','riposo_s','tempo_giro_s','sforzo','impressioni'];
+  var cols=['date','type','mode','where','place','name','grade','result','attempts','bMoves','bReached','kind','moves','laps','reps','rest','lapTime','rpe','notes'];
+  var head=['data','tipo','tipologia_circuito','luogo','nome_luogo','nome','grado','esito','tentativi','movimenti_blocco','arrivato_al_movimento','tipo_resistenza','movimenti_per_giro','giri','ripetizioni','riposo_s','tempo_giro_s','sforzo','impressioni'];
   var q=function(v){if(v==null)return '';var s=String(v);return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-  var rows=items.slice().sort(function(a,b){return -byDateDesc(a,b)}).map(function(e){return cols.map(function(c){return q(e[c])}).join(';')});
+  var rows=items.slice().sort(function(a,b){return -byDateDesc(a,b)}).map(function(e){return cols.map(function(c){return q(c==='where'?(e.type==='circuit'?'':isOut(e)?'all’aperto':'palestra'):e[c])}).join(';')});
   return '﻿'+head.join(';')+'\n'+rows.join('\n');
 }
 
